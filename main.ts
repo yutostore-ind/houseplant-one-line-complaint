@@ -22,6 +22,11 @@ function writeEntry(line: string): void {
   if (line.includes('\n') || line.includes('\r')) {
     throw new Error('entry must be a single line');
   }
+  // A text message arrives trimmed; stray edge whitespace would only
+  // waste characters against the 160 limit, so reject it outright.
+  if (line !== line.trim()) {
+    throw new Error('entry must not have leading or trailing whitespace');
+  }
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
   try {
     mkdirSync(outDir, { recursive: true });
